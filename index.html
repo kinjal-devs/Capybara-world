@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b8dfd0">
+  <meta name="description" content="A tiny peaceful pond where you can meet, feed and play with a capybara.">
+  <title>Capybara World — A Little Pond of Peace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Capybara World home"><span class="brand-mark">♡</span><span>capybara<span class="brand-light">world</span></span></a>
+      <div class="top-actions">
+        <div class="day-pill"><span class="sun-dot"></span><span id="dayLabel">A peaceful day</span></div>
+        <button class="sound-button" id="soundToggle" aria-pressed="false" title="Toggle sound">♪ <span>Sound off</span></button>
+      </div>
+    </header>
+
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">YOUR LITTLE CORNER OF CALM</p>
+        <h1>A slower kind<br>of <span>happy.</span></h1>
+        <p class="intro">Take a breath. The pond is waiting, and your capybara friend is too.</p>
+      </div>
+      <div class="mood-card"><span class="mood-icon">☁</span><div><small>THE VIBE TODAY</small><strong id="moodText">Extra cozy</strong></div><span class="mood-sparkle">✳</span></div>
+    </section>
+
+    <section class="world-card" aria-label="Interactive capybara pond">
+      <div class="scene-top"><span class="scene-tag"><i></i> YOUR POND</span><span class="weather">☀ &nbsp; 24° · Soft sunshine</span></div>
+      <div class="scene" id="scene">
+        <div class="sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+        <div class="hill hill-back"></div><div class="hill hill-front"></div>
+        <div class="tree tree-left"><span></span></div><div class="tree tree-right"><span></span></div>
+        <div class="pond"><div class="pond-shine"></div><div class="lily lily-one"></div><div class="lily lily-two"></div><div class="floaty" id="floaty">✿</div><div class="water-ripple ripple-one"></div><div class="water-ripple ripple-two"></div></div>
+        <div class="shore"></div>
+        <button class="capybara" id="capybara" aria-label="Pet your capybara">
+          <span class="capy-shadow"></span><span class="capy-body"></span><span class="capy-head"></span><span class="capy-ear"></span><span class="capy-muzzle"></span><span class="capy-eye"></span><span class="capy-nose"></span><span class="capy-leg leg-one"></span><span class="capy-leg leg-two"></span><span class="capy-cheek"></span><span class="capy-heart">♥</span>
+        </button>
+        <div class="scene-hint" id="sceneHint">Tap your capybara to say hello ✨</div>
+        <div class="scene-caption"><span>🌿</span> A tiny world, just for you</div>
+      </div>
+      <div class="scene-footer"><span><b class="online-dot"></b> Your friend is here</span><span id="interactionCount">0 happy moments today</span></div>
+    </section>
+
+    <section class="care-section">
+      <div class="section-heading"><div><p class="eyebrow">A LITTLE LOVE GOES A LONG WAY</p><h2>Spend time together</h2></div><span class="heart-note">♡ &nbsp; Be gentle, be happy</span></div>
+      <div class="activity-grid">
+        <button class="activity-card" data-action="feed"><span class="activity-icon food">🥕</span><span class="activity-copy"><strong>Give a snack</strong><small>A crunchy little treat</small></span><span class="activity-arrow">↗</span></button>
+        <button class="activity-card" data-action="play"><span class="activity-icon play">🫧</span><span class="activity-copy"><strong>Play together</strong><small>Make some pond bubbles</small></span><span class="activity-arrow">↗</span></button>
+        <button class="activity-card" data-action="relax"><span class="activity-icon relax">🍃</span><span class="activity-copy"><strong>Just relax</strong><small>Enjoy the quiet moment</small></span><span class="activity-arrow">↗</span></button>
+      </div>
+    </section>
+    <footer><span>Made for little moments of joy</span><span>☁ &nbsp; take it easy</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
