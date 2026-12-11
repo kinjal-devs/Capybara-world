@@ -1,83 +1,9 @@
-const capybara = document.querySelector("#capybara");
-const hint = document.querySelector("#sceneHint");
-const toast = document.querySelector("#toast");
-const countLabel = document.querySelector("#interactionCount");
-const moodText = document.querySelector("#moodText");
-const floaty = document.querySelector("#floaty");
-const soundToggle = document.querySelector("#soundToggle");
-let moments = 0;
+const world=document.querySelector("#world"),toast=document.querySelector("#toast"),hint=document.querySelector("#pondHint");
 let toastTimer;
-let audioContext = null;
-let soundOn = false;
-
-const messages = {
-  pet: ["That was a very good head pat. ♥", "Your capybara feels very appreciated.", "A tiny happy wiggle just for you."],
-  feed: ["Nom nom! The carrot was delicious. 🥕", "Snack time is the best time!", "Your friend is happily munching."],
-  play: ["Bloop! The pond is full of bubbles. 🫧", "A little splash, a lot of joy!", "Your capybara is ready for another game."],
-  relax: ["The breeze is soft. Everything is okay. 🍃", "A peaceful moment by the pond.", "Your capybara is enjoying the sunshine."]
-};
-function showMessage(message) {
-  toast.textContent = message;
-  toast.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
-}
-function celebrate(kind) {
-  moments++;
-  countLabel.textContent = moments + (moments === 1 ? " happy moment today" : " happy moments today");
-  moodText.textContent = moments > 5 ? "Super loved" : moments > 2 ? "Feeling happy" : "Extra cozy";
-  const options = messages[kind];
-  const message = options[Math.floor(Math.random() * options.length)];
-  hint.textContent = message;
-  showMessage(message);
-  if (soundOn) playTone(kind === "play" ? 660 : 520);
-}
-function playTone(frequency) {
-  try {
-    audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-    oscillator.type = "sine";
-    oscillator.frequency.value = frequency;
-    gain.gain.setValueAtTime(0.07, audioContext.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.22);
-    oscillator.connect(gain);
-    gain.connect(audioContext.destination);
-    oscillator.start();
-    oscillator.stop(audioContext.currentTime + 0.23);
-  } catch (_) { /* Sound is an optional enhancement. */ }
-}
-capybara.addEventListener("click", () => {
-  capybara.classList.remove("petted");
-  void capybara.offsetWidth;
-  capybara.classList.add("petted");
-  celebrate("pet");
-  setTimeout(() => capybara.classList.remove("petted"), 650);
-});
-document.querySelectorAll("[data-action]").forEach(button => {
-  button.addEventListener("click", () => {
-    const action = button.dataset.action;
-    if (action === "feed") floaty.textContent = "🥕";
-    if (action === "play") floaty.textContent = "🫧";
-    if (action === "relax") floaty.textContent = "🍃";
-    celebrate(action);
-  });
-});
-soundToggle.addEventListener("click", () => {
-  soundOn = !soundOn;
-  soundToggle.setAttribute("aria-pressed", String(soundOn));
-  soundToggle.querySelector("span").textContent = soundOn ? "Sound on" : "Sound off";
-  if (soundOn) playTone(520);
-  showMessage(soundOn ? "Gentle sounds are on ♪" : "Quiet mode is on");
-});
-document.querySelector("#scene").addEventListener("click", event => {
-  if (event.target.closest("button")) return;
-  const ripple = document.createElement("span");
-  ripple.className = "water-ripple";
-  ripple.style.left = (event.offsetX / event.currentTarget.clientWidth * 100) + "%";
-  ripple.style.top = (event.offsetY / event.currentTarget.clientHeight * 100) + "%";
-  event.currentTarget.appendChild(ripple);
-  setTimeout(() => ripple.remove(), 3000);
-});
-const day = new Date();
-document.querySelector("#dayLabel").textContent = day.toLocaleDateString(undefined, { weekday: "long" }) + " calm";
+function message(text){toast.textContent=text;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2100)}
+function sink(pet){pet.classList.add("sunk");message("Glub glub… a little capybara splash!");setTimeout(()=>pet.classList.remove("sunk"),1500)}
+document.querySelectorAll(".pet").forEach(p=>{p.addEventListener("click",()=>sink(p));p.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();sink(p)}})});
+document.querySelector("#lanternButton").addEventListener("click",()=>{world.classList.toggle("night");message(world.classList.contains("night")?"A little moonlight over the pond 🌙":"Hello, sunshine ☀️")});
+document.querySelector("#textToggle").addEventListener("click",e=>{world.classList.toggle("text-hidden");e.currentTarget.textContent=world.classList.contains("text-hidden")?"show text":"hide text"});
+world.addEventListener("click",e=>{if(e.target.closest(".pet,.bucket-link,.lantern-button,.text-toggle"))return;const yuzu=document.createElement("span");yuzu.className="dropped-yuzu";yuzu.textContent="🍋";yuzu.style.left=e.clientX+"px";yuzu.style.top=e.clientY+"px";world.appendChild(yuzu);setTimeout(()=>yuzu.remove(),1700);message("A fresh yuzu floated into the pond 🍋")});
+const style=document.createElement("style");style.textContent=".dropped-yuzu{position:fixed;z-index:12;font-size:28px;pointer-events:none;transform:translate(-50%,-50%);animation:yuzuDrop 1.6s ease forwards}@keyframes yuzuDrop{0%{opacity:0;translate:0 -35px}25%{opacity:1}100%{opacity:0;translate:0 35px;scale:.8}}";document.head.appendChild(style);
