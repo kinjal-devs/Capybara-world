@@ -1,63 +1,78 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#b8dfd0">
-  <meta name="description" content="A tiny peaceful pond where you can meet, feed and play with a capybara.">
-  <title>Capybara World — A Little Pond of Peace</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a8eee0"><meta name="description" content="A little world of warm water, floating capybaras and quiet moments.">
+<title>Capybara World — a little pond of calm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="Capybara World home"><span class="brand-mark">♡</span><span>capybara<span class="brand-light">world</span></span></a>
-      <div class="top-actions">
-        <div class="day-pill"><span class="sun-dot"></span><span id="dayLabel">A peaceful day</span></div>
-        <button class="sound-button" id="soundToggle" aria-pressed="false" title="Toggle sound">♪ <span>Sound off</span></button>
-      </div>
-    </header>
-
-    <section class="welcome">
-      <div>
-        <p class="eyebrow">YOUR LITTLE CORNER OF CALM</p>
-        <h1>A slower kind<br>of <span>happy.</span></h1>
-        <p class="intro">Take a breath. The pond is waiting, and your capybara friend is too.</p>
-      </div>
-      <div class="mood-card"><span class="mood-icon">☁</span><div><small>THE VIBE TODAY</small><strong id="moodText">Extra cozy</strong></div><span class="mood-sparkle">✳</span></div>
-    </section>
-
-    <section class="world-card" aria-label="Interactive capybara pond">
-      <div class="scene-top"><span class="scene-tag"><i></i> YOUR POND</span><span class="weather">☀ &nbsp; 24° · Soft sunshine</span></div>
-      <div class="scene" id="scene">
-        <div class="sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
-        <div class="hill hill-back"></div><div class="hill hill-front"></div>
-        <div class="tree tree-left"><span></span></div><div class="tree tree-right"><span></span></div>
-        <div class="pond"><div class="pond-shine"></div><div class="lily lily-one"></div><div class="lily lily-two"></div><div class="floaty" id="floaty">✿</div><div class="water-ripple ripple-one"></div><div class="water-ripple ripple-two"></div></div>
-        <div class="shore"></div>
-        <button class="capybara" id="capybara" aria-label="Pet your capybara">
-          <span class="capy-shadow"></span><span class="capy-body"></span><span class="capy-head"></span><span class="capy-ear"></span><span class="capy-muzzle"></span><span class="capy-eye"></span><span class="capy-nose"></span><span class="capy-leg leg-one"></span><span class="capy-leg leg-two"></span><span class="capy-cheek"></span><span class="capy-heart">♥</span>
-        </button>
-        <div class="scene-hint" id="sceneHint">Tap your capybara to say hello ✨</div>
-        <div class="scene-caption"><span>🌿</span> A tiny world, just for you</div>
-      </div>
-      <div class="scene-footer"><span><b class="online-dot"></b> Your friend is here</span><span id="interactionCount">0 happy moments today</span></div>
-    </section>
-
-    <section class="care-section">
-      <div class="section-heading"><div><p class="eyebrow">A LITTLE LOVE GOES A LONG WAY</p><h2>Spend time together</h2></div><span class="heart-note">♡ &nbsp; Be gentle, be happy</span></div>
-      <div class="activity-grid">
-        <button class="activity-card" data-action="feed"><span class="activity-icon food">🥕</span><span class="activity-copy"><strong>Give a snack</strong><small>A crunchy little treat</small></span><span class="activity-arrow">↗</span></button>
-        <button class="activity-card" data-action="play"><span class="activity-icon play">🫧</span><span class="activity-copy"><strong>Play together</strong><small>Make some pond bubbles</small></span><span class="activity-arrow">↗</span></button>
-        <button class="activity-card" data-action="relax"><span class="activity-icon relax">🍃</span><span class="activity-copy"><strong>Just relax</strong><small>Enjoy the quiet moment</small></span><span class="activity-arrow">↗</span></button>
-      </div>
-    </section>
-    <footer><span>Made for little moments of joy</span><span>☁ &nbsp; take it easy</span></footer>
-  </main>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
-</body>
-</html>
+<svg class="art-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5bd79"/><stop offset=".48" stop-color="#d99555"/><stop offset="1" stop-color="#a96138"/></linearGradient>
+ <linearGradient id="muzzle" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#ffe2b5"/><stop offset="1" stop-color="#d9a477"/></linearGradient>
+ <linearGradient id="ring" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".98"/><stop offset=".45" stop-color="#d9f8f4" stop-opacity=".85"/><stop offset="1" stop-color="#76c9c2" stop-opacity=".8"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f7cb8c"/><stop offset="1" stop-color="#b8753f"/></linearGradient>
+ <radialGradient id="waterglow"><stop stop-color="#effff4" stop-opacity=".9"/><stop offset="1" stop-color="#effff4" stop-opacity="0"/></radialGradient>
+ <symbol id="capy" viewBox="0 0 220 190">
+  <ellipse cx="111" cy="160" rx="91" ry="17" fill="#267f78" opacity=".18"/>
+  <ellipse cx="110" cy="145" rx="94" ry="30" fill="url(#ring)" stroke="#f4ffff" stroke-width="5"/>
+  <ellipse cx="110" cy="143" rx="77" ry="19" fill="#8bd6d1" opacity=".36"/>
+  <path d="M38 143 Q48 119 76 126 Q110 139 144 126 Q174 119 184 143" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/>
+  <ellipse cx="110" cy="112" rx="67" ry="58" fill="url(#fur)" stroke="#b97949" stroke-width="2"/>
+  <ellipse cx="63" cy="75" rx="18" ry="21" fill="#a9613e"/><ellipse cx="63" cy="75" rx="10" ry="13" fill="#d58d62"/>
+  <ellipse cx="157" cy="75" rx="18" ry="21" fill="#a9613e"/><ellipse cx="157" cy="75" rx="10" ry="13" fill="#d58d62"/>
+  <path d="M53 113 Q49 61 109 53 Q170 58 168 116 Q163 159 110 163 Q58 159 53 113Z" fill="url(#fur)"/>
+  <ellipse cx="111" cy="123" rx="43" ry="32" fill="url(#muzzle)"/>
+  <path d="M83 116 Q94 107 103 115 M119 115 Q130 107 139 116" fill="none" stroke="#6d422e" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="111" cy="124" rx="6" ry="4.5" fill="#53352a"/>
+  <path d="M111 128 Q108 137 100 137 M111 128 Q114 137 122 137" fill="none" stroke="#79513b" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="77" cy="132" rx="11" ry="6" fill="#ef9a91" opacity=".48"/><ellipse cx="145" cy="132" rx="11" ry="6" fill="#ef9a91" opacity=".48"/>
+  <path d="M76 69 Q91 55 110 59 Q140 56 151 73" fill="none" stroke="#ffd49c" stroke-width="6" opacity=".35" stroke-linecap="round"/>
+  <path d="M42 148 Q65 160 83 151 M140 152 Q163 160 179 146" fill="none" stroke="#fff" stroke-width="3" opacity=".65" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="lantern" viewBox="0 0 100 130">
+  <ellipse cx="50" cy="121" rx="34" ry="6" fill="#416e57" opacity=".18"/>
+  <path d="M20 40 Q50 20 80 40 L73 49 Q50 39 27 49Z" fill="#a7a28c" stroke="#777966" stroke-width="2"/>
+  <path d="M27 47 L73 47 L68 81 Q50 91 32 81Z" fill="#aaa58e" stroke="#777966" stroke-width="2"/>
+  <rect x="36" y="55" width="28" height="21" rx="3" fill="#4f5040"/><path d="M41 59h18v13H41z" fill="#e7c98b" opacity=".35"/>
+  <path d="M22 82 Q50 92 78 82 L71 94 Q50 101 29 94Z" fill="#8e907c"/>
+  <path d="M35 94 L65 94 L62 117 Q50 123 38 117Z" fill="#9a9b84"/>
+  <ellipse cx="50" cy="37" rx="34" ry="8" fill="#c1b99f"/><ellipse cx="50" cy="20" rx="19" ry="9" fill="#b6b29b"/><ellipse cx="50" cy="16" rx="10" ry="5" fill="#d0c7ad"/>
+ </symbol>
+ <symbol id="bucket" viewBox="0 0 100 100">
+  <ellipse cx="50" cy="79" rx="45" ry="13" fill="#4c9d98" opacity=".24"/>
+  <path d="M12 34 Q50 22 88 34 L79 79 Q50 94 21 79Z" fill="url(#wood)" stroke="#b87943" stroke-width="3"/>
+  <ellipse cx="50" cy="34" rx="38" ry="15" fill="#f3c889" stroke="#b87943" stroke-width="3"/>
+  <ellipse cx="50" cy="34" rx="29" ry="10" fill="#dba66c"/>
+  <path d="M19 45 L25 76 M81 45 L75 76 M36 40 L38 85 M64 40 L62 85" stroke="#ffdda7" stroke-width="3" opacity=".65"/>
+  <path d="M9 35 Q50 15 91 35" fill="none" stroke="#fff0cf" stroke-width="4" opacity=".8"/>
+ </symbol>
+</defs></svg>
+<main class="pond-world" id="world">
+ <div class="water-texture"></div><div class="sun-caustics"></div>
+ <header class="topline"><a class="wordmark" href="#top">shyanpei.ai</a><button class="text-toggle" id="textToggle">hide text</button></header>
+ <button class="lantern-button" id="lanternButton" aria-label="Switch between day and night"><svg viewBox="0 0 100 130"><use href="#lantern"/></svg></button>
+ <section class="hero" id="top">
+  <p class="hello">hi, I'm</p><h1>Capybara <span>World</span></h1>
+  <p class="subtitle">a little pond of calm, where tiny friends<br>float slowly and the world feels softer</p>
+  <div class="fruit fruit-main" aria-hidden="true"><span>🍋</span><i></i></div>
+ </section>
+ <div class="pet pet-one" data-pet="one" role="button" tabindex="0" aria-label="Tap the capybara to make it sink"><svg viewBox="0 0 220 190"><use href="#capy"/></svg><span class="fruit topper">🍋</span></div>
+ <div class="pet pet-two" data-pet="two" role="button" tabindex="0" aria-label="Tap the capybara to make it sink"><svg viewBox="0 0 220 190"><use href="#capy"/></svg><span class="fruit topper">🍋</span></div>
+ <div class="floating-flower flower-a">✿</div><div class="floating-flower flower-b">✿</div><div class="petal petal-a"></div><div class="petal petal-b"></div><div class="petal petal-c"></div>
+ <div class="pond-hint" id="pondHint">tap a capybara to make it sink · tap the water for a yuzu</div>
+ <nav class="bucket-nav" aria-label="Main navigation">
+  <a href="#work" class="bucket-link"><svg viewBox="0 0 100 100"><use href="#bucket"/></svg><span>My work</span></a>
+  <a href="#about" class="bucket-link"><svg viewBox="0 0 100 100"><use href="#bucket"/></svg><span>About</span></a>
+  <a href="https://instagram.com/" target="_blank" rel="noreferrer" class="bucket-link"><svg viewBox="0 0 100 100"><use href="#bucket"/></svg><span>Instagram</span></a>
+  <a href="mailto:hello@capybaraworld.example" class="bucket-link"><svg viewBox="0 0 100 100"><use href="#bucket"/></svg><span>Say hi</span></a>
+ </nav>
+ <div class="shoreline"><div class="rock rock-one"></div><div class="rock rock-two"></div><div class="rock rock-three"></div><div class="rock rock-four"></div><div class="moss moss-one"></div><div class="moss moss-two"></div><div class="camellia">✿</div><div class="camellia camellia-two">✿</div><div class="leaf leaf-one">✦</div><div class="leaf leaf-two">✦</div></div>
+ <div class="toast" id="toast" role="status"></div>
+</main>
+<section class="below" id="work"><p class="kicker">A LITTLE WORLD TO WANDER</p><h2>Stay a little longer.</h2><p>There is no rush here. Come back whenever you need a softer moment.</p><div class="below-cards"><article><span>🌸</span><h3>Slow mornings</h3><p>Warm water, drifting petals and nowhere else to be.</p></article><article id="about"><span>🍊</span><h3>Good company</h3><p>Small friends make the quiet moments brighter.</p></article><article><span>🫧</span><h3>Little joys</h3><p>Tap the pond and watch the water dance.</p></article></div></section>
+<script src="app.js"></script>
+</body></html>
